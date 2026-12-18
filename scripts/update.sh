@@ -116,6 +116,18 @@ value=$(getenv "$studio/.env" TZ)
 value=$(studioenv NETWORK)
 [ -n "$value" ] && setenv .env OPHIRON_NETWORK "$value"
 
+# Data Quality wrote the drivers token into the studio's .env as TALAXIA_DQ_TOKEN before 0.8.0: it gets its new name there
+# too (same value, so the studio, which reads both names, needs no restart)
+if grep -qs '^TALAXIA_DQ_TOKEN=' "$studio/.env"; then
+  if grep -qs '^OPHIRON_DQ_TOKEN=.' "$studio/.env"; then
+    grep -v '^TALAXIA_DQ_TOKEN=' "$studio/.env" > "$studio/.env.tmp" || true
+  else
+    sed 's/^TALAXIA_DQ_TOKEN=/OPHIRON_DQ_TOKEN=/' "$studio/.env" > "$studio/.env.tmp"
+  fi
+  cat "$studio/.env.tmp" > "$studio/.env" && rm -f "$studio/.env.tmp"
+  echo "The drivers token in the studio's .env has its new name (OPHIRON_DQ_TOKEN)."
+fi
+
 # the drivers token: the studio's if it has one, else a new one for both
 mine=$(getenv .env OPHIRON_DQ_TOKEN)
 theirs=$(studioenv DQ_TOKEN)
