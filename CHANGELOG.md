@@ -7,7 +7,8 @@ new features, the last with fixes only. Each version is a Git tag (`v0.1.0`); `s
 
 - `scripts/update.sh` refused to update when the studio's `.env` still held a setting under its old name (`TALAXIA_...`),
   saying to update the studio even at 0.66.0. It now checks the studio's version (0.65.0 or later) instead, and reads
-  the studio's network and drivers token by their new names or else their old ones.
+  the studio's network and drivers token by their new names or else their old ones. The drivers token that Data
+  Quality wrote into the studio's `.env` before 0.8.0 (`TALAXIA_DQ_TOKEN`) gets its new name there (same value).
 
 ## 0.8.0 (2026-12-18)
 
