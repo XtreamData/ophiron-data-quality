@@ -98,8 +98,9 @@ setenv() { # file key value
 }
 
 # Talaxia is Ophiron since 0.8.0: the settings in .env get their new names (a copy of the file is kept), and an
-# installation from before keeps its Docker project name (talaxia-dq), so it keeps its containers and its data volume
+# installation from before is marked as the Docker project talaxia-dq, which it leaves below (scripts/move-project.sh)
 if grep -qs '^TALAXIA_' .env || docker ps -a -q --filter label=com.docker.compose.project=talaxia-dq 2>/dev/null | grep -q .; then
+  had_old=$(grep -c '^TALAXIA_' .env || true)
   [ -f .env.before-ophiron ] || cp -p .env .env.before-ophiron
   # an old name becomes the new one; dropped when the new one is there already
   awk 'NR == FNR { if ($0 ~ /^OPHIRON_[A-Z0-9_]*=/) have[substr($0, 1, index($0, "=") - 1)] = 1; next }
@@ -107,7 +108,7 @@ if grep -qs '^TALAXIA_' .env || docker ps -a -q --filter label=com.docker.compos
          { print }' .env .env > .env.renamed
   cat .env.renamed > .env && rm -f .env.renamed
   grep -qs '^COMPOSE_PROJECT_NAME=' .env || echo "COMPOSE_PROJECT_NAME=talaxia-dq" >> .env
-  echo "Talaxia is now Ophiron: the settings in .env have their new names (OPHIRON_...); the old file is .env.before-ophiron."
+  [ "${had_old:-0}" = 0 ] || echo "Talaxia is now Ophiron: the settings in .env have their new names (OPHIRON_...); the old file is .env.before-ophiron."
 fi
 
 # the time zone and the network are the studio's (a studio installed before 0.65.0 keeps its network "talaxia")
@@ -149,6 +150,13 @@ if ! docker network inspect "$network" > /dev/null 2>&1; then
   echo "The studio's network \"$network\" does not exist yet: update and start the studio first:" >&2
   echo "  cd $studio && scripts/update.sh" >&2
   exit 1
+fi
+
+# An installation from before the rename runs as the Docker project talaxia-dq (COMPOSE_PROJECT_NAME in .env): it moves
+# to ophiron-dq, with its data copied into a new volume (scripts/move-project.sh; the old volume is kept)
+if grep -qs '^COMPOSE_PROJECT_NAME=talaxia-dq$' .env; then
+  docker compose -p ophiron-dq build
+  bash scripts/move-project.sh
 fi
 
 echo "Building and starting Ophiron Data Quality $(cat VERSION) ($(git describe --tags --always))..."

@@ -67,8 +67,16 @@ scripts/update.sh           # renames the settings and starts Data Quality 0.8.0
 - The settings in `.env` get their new names (`TALAXIA_DQ_...` → `OPHIRON_DQ_...`); the file before is kept as
   `.env.before-ophiron`. A setting still under its old name keeps working until 202712-GA, and the server's log says
   which new name to use.
-- The installation keeps its Docker project name (`COMPOSE_PROJECT_NAME=talaxia-dq` in `.env`), so it keeps its
-  containers and its data volume: every user, connection, analysis and run stays. The stored passwords' key stays too.
+- The containers get their new names too (from 0.8.2): `talaxia-dq-dq-server-1` and `talaxia-dq-dq-web-1` become
+  `ophiron-dq-dq-server-1` and `ophiron-dq-dq-web-1`. Docker can't rename a volume, so the update stops the old
+  containers, copies the data volume `talaxia-dq_dq-data` into `ophiron-dq_dq-data`, checks the copy (every file, its
+  size and owner, the database byte for byte) and starts the new ones: every user, connection, analysis and run stays,
+  and so does the stored passwords' key. If anything fails, the old containers start again as they were. The old
+  volume is kept; once Data Quality runs well, remove it:
+
+  ```sh
+  docker volume rm talaxia-dq_dq-data
+  ```
 - Data Quality joins the studio's network under the name the studio's `.env` gives (`OPHIRON_NETWORK`: `talaxia` for a
   studio installed before 0.65.0, `ophiron` for a new one).
 - The repository is renamed `ophiron-data-quality`: GitHub forwards the old address, and `update.sh` switches to the new
