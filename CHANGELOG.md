@@ -3,7 +3,7 @@
 What changed in each version of Ophiron Data Quality (Talaxia Data Quality before 0.8.0). Versions follow semantic versioning: the middle number grows with
 new features, the last with fixes only. Each version is a Git tag (`v0.1.0`); `scripts/update.sh 0.1.0` installs it.
 
-## Unreleased
+## 0.8.0 (2026-12-18)
 
 - **Talaxia is now Ophiron**, as in the studio (0.65.0) and the Ops Center (0.31.0). New name and logo (word mark OPHIRON,
   in the bundled Space Grotesk font, SIL Open Font License 1.1); About shows "formerly Talaxia" and © 2026 Panton Data.

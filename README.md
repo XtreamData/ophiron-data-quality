@@ -4,7 +4,7 @@ Profiling the tables of databases: which values are missing, duplicated, out of 
 application beside [Ophiron Web Studio](https://github.com/XtreamData/ophiron-web-studio) and the
 [Ophiron Ops Center](https://github.com/XtreamData/ophiron-ops-center).
 
-Version **0.7.0** (see [CHANGELOG.md](CHANGELOG.md)). Status: **prototype; stages 1 and 3 done, stage 2 in progress**. While it is a
+Version **0.8.0** (see [CHANGELOG.md](CHANGELOG.md)). Status: **prototype; stages 1 and 3 done, stage 2 in progress**. While it is a
 prototype, Data Quality stands alone: its own users, roles, projects and storage (one SQLite file). It borrows one thing
 from Ophiron: the JDBC drivers, which the studio keeps and administrators upload in the Ops Center. Joining the Ops
 Center (one sign-in, users, projects, settings, audit trail) comes after the prototype.
@@ -24,7 +24,7 @@ indicators and patterns come from Talaxie Open Studio for Data Quality
 | 0.5.0 | Match analysis: blocking, rules, Try it, groups to review | done |
 | 0.6.0 | Correlation analysis: numeric, date and nominal | done |
 | 0.7.0 | Business rules: installation and project libraries, joins, Try it; table analysis with failing rows | done |
-| 0.8.0 | Talaxia is now Ophiron: name, logo, settings, packages; old names keep working | in progress |
+| 0.8.0 | Talaxia is now Ophiron: name, logo, settings, packages; old names keep working | done |
 | 0.9.0 | Schedules and trends | planned |
 | 0.10.0 | Thresholds and in-app alerts | planned |
 | later | CSV export; test kit on Oracle, SQL Server, Snowflake | not planned yet |
