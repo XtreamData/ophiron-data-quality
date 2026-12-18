@@ -98,7 +98,7 @@ export function SettingsPage() {
             <h2>Backups</h2>
             <div className="note">
               A copy of dq.db each day at 02:30 UTC and at start, in the data folder's backups/. scripts/backup.sh copies the newest one out. Keep
-              secret.key (or TALAXIA_DQ_SECRET_KEY) with them: the connections' passwords need it.
+              secret.key (or OPHIRON_DQ_SECRET_KEY) with them: the connections' passwords need it.
             </div>
           </div>
           <div className="actions">

@@ -296,7 +296,7 @@ def write_orders(orders):
     body = "".join(
         f"INSERT INTO orders ({names}) VALUES\n" + ",\n".join("(" + ", ".join(sql_value(o[c[0]]) for c in ORDER_COLUMNS) + ")" for o in orders[i:i + 1000]) + ";\n"
         for i in range(0, len(orders), 1000))
-    head = f"""-- Talaxia Data Quality test kit: the sample table `orders`, {ORDERS:,} rows, for redundancy analyses (DQ 0.4.0).
+    head = f"""-- Ophiron Data Quality test kit: the sample table `orders`, {ORDERS:,} rows, for redundancy analyses (DQ 0.4.0).
 -- Made by tools/dq-test-kit/generate.py (seed {SEED}); do not edit, run the script again.
 -- Planted: {ORPHANS} orders whose customer doesn't exist (no foreign key), {NULL_CUSTOMER} orders without a customer,
 -- {WITHOUT_ORDERS} customers without an order.
@@ -561,7 +561,7 @@ def write_contacts(rows):
     body = "".join(
         f"INSERT INTO contacts ({names}) VALUES\n" + ",\n".join("(" + ", ".join(sql_value(x[c[0]]) for c in CONTACT_COLUMNS) + ")" for x in rows[i:i + 500]) + ";\n"
         for i in range(0, len(rows), 500))
-    head = f"""-- Talaxia Data Quality test kit: the sample table `contacts`, {CONTACTS:,} rows, for match analyses (DQ 0.5.0).
+    head = f"""-- Ophiron Data Quality test kit: the sample table `contacts`, {CONTACTS:,} rows, for match analyses (DQ 0.5.0).
 -- Made by tools/dq-test-kit/generate.py (seed {SEED}); do not edit, run the script again.
 -- Planted: {NEAR} near-duplicates (a typo, another e-mail, swapped names, capitals, a missing e-mail, a shortened street),
 -- {EXACT} exact copies, {MISSES} near-misses (a relative at the same address, a namesake in the same postal code).
@@ -620,7 +620,7 @@ def sql_value(v):
     return "'" + str(v).replace("'", "''") + "'"
 
 
-HEADER = """-- Talaxia Data Quality test kit: the sample table `customers`, 10,000 rows with planted faults.
+HEADER = """-- Ophiron Data Quality test kit: the sample table `customers`, 10,000 rows with planted faults.
 -- Made by tools/dq-test-kit/generate.py (seed {seed}); do not edit, run the script again.
 -- Planted: nulls, blanks, duplicate and badly formed e-mails, phone numbers in many formats and some not phone numbers,
 -- birth dates at the default 1900-01-01 and in the future, ISO country codes that are not ('UK', 'XX', 'se'), a

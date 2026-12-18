@@ -2,7 +2,7 @@
 > the spec wins: Data Quality is a separate app that stands alone while it is a prototype (own users, projects, SQLite
 > storage, runs from the DQ server), not a new item type in the studio.
 
-# Talaxie Open Studio for Data Quality (DeiLinkEtl/tdq-studio-se): assessment for Talaxia
+# Talaxie Open Studio for Data Quality (DeiLinkEtl/tdq-studio-se): assessment for Ophiron
 
 Read 2026-11-24 from a shallow clone of https://github.com/DeiLinkEtl/tdq-studio-se (master 38c7d24, 28 May 2024).
 
@@ -30,12 +30,12 @@ Data profiling and data quality analysis of databases and delimited files, resul
   MySQL, SQL Server, Teradata, Snowflake, Hive, Netezza, Informix, Sybase, SAP HANA, SQLite, Vertica, BigQuery ...), or
   Java in memory on samples; charts (JFreeChart), drill-down to rows, a SQL editor (SQL Explorer).
 
-## Feasibility for Talaxia
+## Feasibility for Ophiron
 - **Porting the desktop application: not feasible.** The UI is SWT/JFace (≈800 files in the core plugin), the engine is
   tied to Eclipse jobs, EMF/CWM models and the Eclipse workspace; it would mean running Eclipse headless on the server,
   as the code generator does, but for an interactive product. No other open project keeps it alive (Talend archived
   it; Talaxie keeps it building).
-- **Building a Talaxia Data Quality module that reuses its knowledge: feasible**, in stages, on what Talaxia already has
+- **Building a Ophiron Data Quality module that reuses its knowledge: feasible**, in stages, on what Ophiron already has
   (database connections and metadata browsing, the build service, Job Engines, items with versions, the Ops Center):
   1. **Column profiling** of a database table: choose a connection and columns, pick indicators, run, see results and
      charts. Reuse the 84 indicator definitions (their SQL per database flavour, the same template style as the SQL

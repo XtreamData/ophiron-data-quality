@@ -9,11 +9,11 @@
     <version>3.5.16</version>
     <relativePath/>
   </parent>
-  <groupId>org.talaxia</groupId>
-  <artifactId>talaxia-dq-server</artifactId>
+  <groupId>com.pantondata.ophiron</groupId>
+  <artifactId>ophiron-dq-server</artifactId>
   <version>0.7.0</version>
-  <name>Talaxia Data Quality Server</name>
-  <description>Server of Talaxia Data Quality: profiling database tables</description>
+  <name>Ophiron Data Quality Server</name>
+  <description>Server of Ophiron Data Quality: profiling database tables</description>
   <properties>
     <java.version>21</java.version>
   </properties>

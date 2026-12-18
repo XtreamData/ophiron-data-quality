@@ -20,7 +20,7 @@ export function AboutDialog({ onClose }: { onClose: () => void }) {
   );
   return (
     <Dialog
-      title={`Talaxia Data Quality ${server?.version && server.version !== "dev" ? server.version : ""}`}
+      title={`About Data Quality ${server?.version && server.version !== "dev" ? server.version : ""}`}
       width={560}
       onClose={onClose}
       foot={
@@ -32,6 +32,15 @@ export function AboutDialog({ onClose }: { onClose: () => void }) {
         </>
       }
     >
+      <div className="about-head">
+        <img src="/favicon.svg" alt="" width={44} height={44} />
+        <div>
+          <h2 style={{ margin: 0 }}>
+            <span className="about-name">Ophiron</span> Data Quality
+          </h2>
+          <span className="about-formerly">formerly Talaxia</span>
+        </div>
+      </div>
       <p className="muted" style={{ margin: 0 }}>
         Profiling the tables of databases. A prototype: its own users, projects and storage.
       </p>
@@ -49,6 +58,7 @@ export function AboutDialog({ onClose }: { onClose: () => void }) {
           {row("Server", server)}
         </tbody>
       </table>
+      <p className="about-legal">© 2026 Panton Data. Ophiron is built on the Talaxie components (Apache 2.0).</p>
     </Dialog>
   );
 }

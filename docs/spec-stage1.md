@@ -1,23 +1,23 @@
-# Talaxia Data Quality — column profiling (DQ stage 1): functional spec
+# Ophiron Data Quality — column profiling (DQ stage 1): functional spec
 
 Nov 24, 2026 · @James
 
 ## Summary
 
-Talaxia Data Quality (DQ) is a **third web app**, beside the studio and the Ops Center. Stage 1 delivers **column profiling of database tables**: pick a connection, a table and its columns, choose indicators, run, and read the results as figures, charts and the rows behind them. It reuses the knowledge in Talaxie Open Studio for Data Quality (tdq-studio-se): its indicator definitions with their SQL per database, and its pattern library. Its desktop code is not ported (see [assessment.md](assessment.md)).
+Ophiron Data Quality (DQ) is a **third web app**, beside the studio and the Ops Center. Stage 1 delivers **column profiling of database tables**: pick a connection, a table and its columns, choose indicators, run, and read the results as figures, charts and the rows behind them. It reuses the knowledge in Talaxie Open Studio for Data Quality (tdq-studio-se): its indicator definitions with their SQL per database, and its pattern library. Its desktop code is not ported (see [assessment.md](assessment.md)).
 
 - **Decided (2026-11-24):** a separate DQ app, which **stands alone while it is a prototype**: its own users, roles, projects and storage, not linked to the studio's or the Ops Center's. Integration with the Ops Center comes after the prototype.
 - **Connections:** managed in DQ only, as known databases or **generic JDBC** with a chosen **SQL flavour** that picks the indicator SQL templates. **Drivers** are the studio's, managed in the Ops Center.
 - **Roles:** Data Steward and Viewer per project, given in DQ. **Storage:** everything DQ keeps in one SQLite file until the app moves out of prototype. An Administrator manages the whole app.
 - **Running:** from the DQ server for the prototype, behind a runner that can later move to DQ-only Job Engines. Frequency tables keep their top values, with *Counts only* per column.
-- **Asked of the user:** approve this spec and the mockup [Talaxia Data Quality stage 1 mockup](https://claude.ai/artifact/Fqw5zw947RZNt9xnVV8Hpo) (eight screens). No questions are open.
+- **Asked of the user:** approve this spec and the mockup [Ophiron Data Quality stage 1 mockup](https://claude.ai/artifact/Fqw5zw947RZNt9xnVV8Hpo) (eight screens). No questions are open.
 - Stage 2 (business rules, scheduled profiling with quality trends and alerts) and stage 3 (match analysis, redundancy, functional dependency) get their own specs later.
 
 ## Where Data Quality lives
 
-For the prototype DQ stands alone: its own repository (talaxia-data-quality), server, web app, users, projects and storage. It borrows one thing from Talaxia, the JDBC drivers. Joining the Ops Center (one sign-in, users, projects, settings, audit trail) waits until DQ is past the prototype.
+For the prototype DQ stands alone: its own repository (ophiron-data-quality), server, web app, users, projects and storage. It borrows one thing from Ophiron, the JDBC drivers. Joining the Ops Center (one sign-in, users, projects, settings, audit trail) waits until DQ is past the prototype.
 
-- **Server and web app:** Spring Boot on Java 21 and React, like the studio and the Ops Center, in their own container. It joins the `talaxia` network only to reach the studio for drivers.
+- **Server and web app:** Spring Boot on Java 21 and React, like the studio and the Ops Center, in their own container. It joins the studio's network (`ophiron`) only to reach the studio for drivers.
 - **Storage:** one SQLite file, `dq.db`, on a Docker volume: users, projects, connections, analyses, runs and results, until the app moves out of prototype. The shared PostgreSQL is not used. A backup is a copy of the file (`scripts/backup.sh`).
 - **Sign-in, users, projects:** DQ's own local accounts and projects, created in DQ (*Administration*). A first administrator account is made at first start, as in the studio. DQ projects are not linked to studio or Ops Center projects.
 - **Connections:** per project, managed by its Data Stewards, in two forms:
@@ -30,7 +30,7 @@ For the prototype DQ stands alone: its own repository (talaxia-data-quality), se
 - **Settings and audit:** in DQ's *Administration*: limits and retention, and an audit log of sign-ins, connection changes, runs and exports.
 - **Moving between apps:** a link to the studio in DQ's user menu; nothing else until the Ops Center integration.
 
-&#91;embedded content: Talaxia with Data Quality · 3 apps, stage 1\]
+&#91;embedded content: Ophiron with Data Quality · 3 apps, stage 1\]
 
 DQ writes only to its own data; towards the source databases it only reads.
 
@@ -127,7 +127,7 @@ Where a flavour's own SQL and the generic SQL both fail for an indicator, the te
 
 **Test kit** `tools/dq-test-kit` in the DQ repository:
 
-- Uses `samples-postgres` and `samples-mysql` from the Talaxia Samples compose file; Oracle and SQL Server under its profile `commercial`; Snowflake with your trial account, as the Snowflake test kit does.
+- Uses `samples-postgres` and `samples-mysql` from the Ophiron Samples compose file; Oracle and SQL Server under its profile `commercial`; Snowflake with your trial account, as the Snowflake test kit does.
 - Loads a `customers` table of 10,000 rows with planted faults: nulls, blanks, duplicate e-mails, badly formed e-mails and phone numbers, impossible dates, numbers stored as text.
 - Creates a DQ project, connections (known and generic JDBC) and one analysis per database through the DQ API, runs them, and compares every figure with the expected values in a file (the planted counts).
 - A short check by hand: the same table profiled in Talaxie Open Studio for Data Quality gives the same figures.
@@ -148,4 +148,4 @@ Where a flavour's own SQL and the generic SQL both fail for an indicator, the te
 
 None.
 
-Answered 2026-11-24: DQ stands alone while it is a prototype (own users, Data Steward and Viewer roles, projects, all managed in DQ, not linked to the Ops Center); connections only in DQ, known or generic JDBC with a SQL flavour; drivers from the studio, managed in the Ops Center; everything DQ keeps in one SQLite file, dq.db, until the app moves out of prototype; an Administrator for the whole app, the first account made at start-up; the DQ server runs the SQL for now, behind a runner ready for DQ-only Job Engines; top values kept, with *Counts only*; the talaxia-data-quality repository is empty, so stage 1 starts there from scratch.
+Answered 2026-11-24: DQ stands alone while it is a prototype (own users, Data Steward and Viewer roles, projects, all managed in DQ, not linked to the Ops Center); connections only in DQ, known or generic JDBC with a SQL flavour; drivers from the studio, managed in the Ops Center; everything DQ keeps in one SQLite file, dq.db, until the app moves out of prototype; an Administrator for the whole app, the first account made at start-up; the DQ server runs the SQL for now, behind a runner ready for DQ-only Job Engines; top values kept, with *Counts only*; the ophiron-data-quality repository is empty, so stage 1 starts there from scratch.

@@ -8,7 +8,7 @@ License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0).
 Data Quality reads each file's SQL templates (`sqlGenericExpression`, one per database `language`, `SQL` being the
 generic one) and fills them in as tdq-studio-se does: `__TABLE_NAME__`, `__COLUMN_NAMES__`, `__WHERE_CLAUSE__`,
 `__AND_WHERE_CLAUSE__`, `__GROUP_BY_ALIAS__`, `__LIMIT_ROW__`, `__LIMIT_OFFSET__`, `__LIMIT_ROW_PLUS_OFFSET__`. See
-`org.talaxia.dq.analyses.Indicators`.
+`com.pantondata.ophiron.dq.analyses.Indicators`.
 
 From Data Quality 0.3.0 also the pattern and date frequency and the pattern matching definitions, and the pattern
 library: `../patterns/regex/` (from `main/plugins/org.talend.dataprofiler.core/patterns/`) and `../patterns/sql/` (from

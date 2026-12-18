@@ -32,7 +32,7 @@ export function Shell({ me, onMeChanged, onSignedOut }: { me: Me; onMeChanged: (
   useEffect(() => {
     const load = () => api.instance().then(setInstance).catch(() => undefined);
     load();
-    document.title = "Talaxia Data Quality";
+    document.title = "Ophiron Data Quality";
     window.addEventListener("dq-instance-changed", load);
     return () => window.removeEventListener("dq-instance-changed", load);
   }, []);
@@ -150,7 +150,7 @@ export function Shell({ me, onMeChanged, onSignedOut }: { me: Me; onMeChanged: (
       <header className="topbar">
         <a className="brand" href="#/">
           <Logo />
-          <b>Talaxia</b>
+          <b className="wordmark" aria-label="Ophiron">OPHIRON</b>
           <span className="prod">Data Quality</span>
           {instance.name && <span className="inst">{instance.name}</span>}
         </a>
@@ -171,7 +171,7 @@ export function Shell({ me, onMeChanged, onSignedOut }: { me: Me; onMeChanged: (
               )}
               {instance.studioLink && (
                 <a role="menuitem" href={instance.studioLink} target="_blank" rel="noreferrer">
-                  Talaxia Web Studio ↗
+                  Ophiron Web Studio ↗
                 </a>
               )}
               <button role="menuitem" onClick={() => setDialog("password")}>

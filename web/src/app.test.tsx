@@ -89,7 +89,7 @@ describe("the connection dialog's values", () => {
 
   test("a flavour without regular expressions says pattern matching runs in Data Quality", async () => {
     routes["/api/catalog"] = () => ({ status: 200, body: CATALOG });
-    routes["/api/drivers"] = () => ({ status: 200, body: { studio: { ok: false, message: "TALAXIA_DQ_TOKEN is not set" }, drivers: [] } });
+    routes["/api/drivers"] = () => ({ status: 200, body: { studio: { ok: false, message: "OPHIRON_DQ_TOKEN is not set" }, drivers: [] } });
     render(<ConnectionDialog projectId={1} onClose={() => undefined} onSaved={() => undefined} />);
     await screen.findByRole("option", { name: "PostgreSQL" });
     expect(screen.getByTestId("coverage")).toHaveTextContent("the database matches the regular expressions");
@@ -101,7 +101,7 @@ describe("the connection dialog's values", () => {
     expect(screen.getByTestId("coverage")).toHaveTextContent("Pattern matching runs in Data Quality");
     // the placeholders must go before saving; the studio's problem is said
     expect(screen.getByText("Still needed: the parts of the URL in angle brackets.")).toBeInTheDocument();
-    expect(screen.getByText("TALAXIA_DQ_TOKEN is not set")).toBeInTheDocument();
+    expect(screen.getByText("OPHIRON_DQ_TOKEN is not set")).toBeInTheDocument();
   });
 });
 
