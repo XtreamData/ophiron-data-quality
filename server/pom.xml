@@ -11,7 +11,7 @@
   </parent>
   <groupId>com.pantondata.ophiron</groupId>
   <artifactId>ophiron-dq-server</artifactId>
-  <version>0.8.1</version>
+  <version>0.8.2</version>
   <name>Ophiron Data Quality Server</name>
   <description>Server of Ophiron Data Quality: profiling database tables</description>
   <properties>

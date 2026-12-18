@@ -3,7 +3,7 @@
 What changed in each version of Ophiron Data Quality (Talaxia Data Quality before 0.8.0). Versions follow semantic versioning: the middle number grows with
 new features, the last with fixes only. Each version is a Git tag (`v0.1.0`); `scripts/update.sh 0.1.0` installs it.
 
-## Unreleased
+## 0.8.2 (2026-12-18)
 
 - **The containers have their new names**: an installation from before the rename moves from the Docker project
   `talaxia-dq` to `ophiron-dq` at its next update (`scripts/update.sh`, which runs `scripts/move-project.sh`): the
