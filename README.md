@@ -1,16 +1,16 @@
-# Talaxia Data Quality
+# Ophiron Data Quality
 
 Profiling the tables of databases: which values are missing, duplicated, out of range or badly formed. A separate web
-application beside [Talaxia Web Studio](https://github.com/XtreamData/talaxia-web-studio) and the
-[Talaxia Ops Center](https://github.com/XtreamData/talaxia-ops-center).
+application beside [Ophiron Web Studio](https://github.com/XtreamData/ophiron-web-studio) and the
+[Ophiron Ops Center](https://github.com/XtreamData/ophiron-ops-center).
 
 Version **0.7.0** (see [CHANGELOG.md](CHANGELOG.md)). Status: **prototype; stages 1 and 3 done, stage 2 in progress**. While it is a
 prototype, Data Quality stands alone: its own users, roles, projects and storage (one SQLite file). It borrows one thing
-from Talaxia: the JDBC drivers, which the studio keeps and administrators upload in the Ops Center. Joining the Ops
+from Ophiron: the JDBC drivers, which the studio keeps and administrators upload in the Ops Center. Joining the Ops
 Center (one sign-in, users, projects, settings, audit trail) comes after the prototype.
 
 Spec: [docs/spec-stage1.md](docs/spec-stage1.md) (copy of the Claude Doc *Talaxia Data Quality — column profiling
-(DQ stage 1): functional spec*); mockup: Design canvas *Talaxia Data Quality stage 1 mockup* (approved 2026-11-24). The
+(DQ stage 1): functional spec*, written before the rename); mockup: Design canvas *Talaxia Data Quality stage 1 mockup* (approved 2026-11-24). The
 indicators and patterns come from Talaxie Open Studio for Data Quality
 ([tdq-studio-se](https://github.com/Talaxie/tdq-studio-se)); its desktop code is not ported, see
 [docs/assessment.md](docs/assessment.md).
@@ -24,29 +24,56 @@ indicators and patterns come from Talaxie Open Studio for Data Quality
 | 0.5.0 | Match analysis: blocking, rules, Try it, groups to review | done |
 | 0.6.0 | Correlation analysis: numeric, date and nominal | done |
 | 0.7.0 | Business rules: installation and project libraries, joins, Try it; table analysis with failing rows | done |
-| 0.8.0 | Schedules and trends | planned |
-| 0.9.0 | Thresholds and in-app alerts | planned |
+| 0.8.0 | Talaxia is now Ophiron: name, logo, settings, packages; old names keep working | in progress |
+| 0.9.0 | Schedules and trends | planned |
+| 0.10.0 | Thresholds and in-app alerts | planned |
 | later | CSV export; test kit on Oracle, SQL Server, Snowflake | not planned yet |
+
+Data Quality was called **Talaxia Data Quality** before 0.8.0, as the studio and the Ops Center were called Talaxia.
+An installation from before updates as before (`scripts/update.sh`, twice the first time); see
+[Coming from Talaxia](#coming-from-talaxia).
 
 ## Install with Docker Compose
 
-Data Quality fetches its JDBC drivers from the studio (version 0.44.0 or later), so the studio runs first, on the same
+Data Quality fetches its JDBC drivers from the studio (Ophiron Web Studio 0.65.0 or later), so the studio runs first, on the same
 server. Then:
 
 ```sh
-git clone https://github.com/XtreamData/talaxia-data-quality ~/talaxia-data-quality
-cd ~/talaxia-data-quality
+git clone https://github.com/XtreamData/ophiron-data-quality ~/ophiron-data-quality
+cd ~/ophiron-data-quality
 scripts/update.sh
 ```
 
-The script finds the studio at `~/talaxia-web-studio` (or `TALAXIA_STUDIO_DIR` in `.env`). The first time, it makes the
-token both use (`TALAXIA_DQ_TOKEN`), writes it into both `.env` files and restarts the studio's server so it takes it.
+The script finds the studio at `~/ophiron-web-studio` or `~/talaxia-web-studio` (or `OPHIRON_STUDIO_DIR` in `.env`). The first time, it makes the
+token both use (`OPHIRON_DQ_TOKEN`), writes it into both `.env` files and restarts the studio's server so it takes it.
 
-Open http://localhost:8090 and sign in as `admin`. The password: `TALAXIA_DQ_ADMIN_PASSWORD` from `.env`, or the one the
+Open http://localhost:8090 and sign in as `admin`. The password: `OPHIRON_DQ_ADMIN_PASSWORD` from `.env`, or the one the
 server prints once at first start: `docker compose logs dq-server | grep "initial admin"`. Change it (user menu >
 Change password), then in **Administration**: make the users, a project, and give them their role in it.
 
 `scripts/update.sh 0.1.0` installs a released version, also to go back to one.
+
+## Coming from Talaxia
+
+0.8.0 renames Talaxia Data Quality to Ophiron Data Quality, as studio 0.65.0 and Ops Center 0.31.0 did. Update the studio
+first (to 0.65.0 or later), then Data Quality:
+
+```sh
+cd ~/talaxia-data-quality   # the folder stays as it is
+scripts/update.sh           # the first time it stops with "run scripts/update.sh (again)"
+scripts/update.sh           # renames the settings and starts Data Quality 0.8.0
+```
+
+- The settings in `.env` get their new names (`TALAXIA_DQ_...` → `OPHIRON_DQ_...`); the file before is kept as
+  `.env.before-ophiron`. A setting still under its old name keeps working until 202712-GA, and the server's log says
+  which new name to use.
+- The installation keeps its Docker project name (`COMPOSE_PROJECT_NAME=talaxia-dq` in `.env`), so it keeps its
+  containers and its data volume: every user, connection, analysis and run stays. The stored passwords' key stays too.
+- Data Quality joins the studio's network under the name the studio's `.env` gives (`OPHIRON_NETWORK`: `talaxia` for a
+  studio installed before 0.65.0, `ophiron` for a new one).
+- The repository is renamed `ophiron-data-quality`: GitHub forwards the old address, and `update.sh` switches to the new
+  one once it answers.
+- Everyone signs in again once (the session cookie has a new name).
 
 ## Users and roles
 
@@ -151,7 +178,7 @@ and `run.py`, which profiles it through Data Quality's API and checks every figu
 
 Data Quality uses the studio's drivers, so an administrator uploads a vendor driver once, in the Ops Center
 (Configuration > JDBC Drivers). Data Quality asks the studio for a driver the first time a connection needs it
-(`/api/dq/drivers`, with `TALAXIA_DQ_TOKEN`), checks its SHA-256, keeps it in its data volume (`drivers/`) and loads
+(`/api/dq/drivers`, with `OPHIRON_DQ_TOKEN`), checks its SHA-256, keeps it in its data volume (`drivers/`) and loads
 each driver in its own class loader. The driver list in the connection dialog shows the drivers of the database lists,
 the ones uploaded in the Ops Center and the ones already here.
 
@@ -161,21 +188,21 @@ Everything is in `dq.db` (SQLite) in the volume `dq-data`. Data Quality copies i
 there is no copy from that day, and on request (Administration > Settings > **Back up now**), into the volume's
 `backups/`, keeping the newest 7 (a setting). `scripts/backup.sh [folder]` copies the newest one out, with `secret.key`.
 
-Keep the key with the backups: without it (`secret.key` in the volume, or `TALAXIA_DQ_SECRET_KEY`) the connections'
+Keep the key with the backups: without it (`secret.key` in the volume, or `OPHIRON_DQ_SECRET_KEY`) the connections'
 passwords cannot be read. To restore, stop Data Quality, copy the backup into the volume as `dq.db`, start it again.
 
 ## Configuration (server)
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `TALAXIA_DQ_PORT` | `8090` | Port of the web app |
-| `TALAXIA_DQ_ADMIN_USERNAME` | `admin` | First administrator, made at first start when there are no users |
-| `TALAXIA_DQ_ADMIN_PASSWORD` | generated | Its password; generated and logged once if empty |
-| `TALAXIA_DQ_TOKEN` | empty (set by `scripts/update.sh`) | Token for the studio's drivers; the same value as the studio's |
-| `TALAXIA_DQ_SECRET_KEY` | key file in the volume | Key for stored passwords: 32 bytes, base64 (`openssl rand -base64 32`) |
-| `TALAXIA_STUDIO_URL` | `http://server:8080` | The studio's server, as Data Quality's server reaches it |
-| `TALAXIA_STUDIO_LINK` | empty | Where users open the studio: a link in the user menu |
-| `TALAXIA_DQ_DATA` | `./data` (`/var/lib/talaxia-dq` in Docker) | dq.db, secret.key, drivers/, backups/ |
+| `OPHIRON_DQ_PORT` | `8090` | Port of the web app |
+| `OPHIRON_DQ_ADMIN_USERNAME` | `admin` | First administrator, made at first start when there are no users |
+| `OPHIRON_DQ_ADMIN_PASSWORD` | generated | Its password; generated and logged once if empty |
+| `OPHIRON_DQ_TOKEN` | empty (set by `scripts/update.sh`) | Token for the studio's drivers; the same value as the studio's |
+| `OPHIRON_DQ_SECRET_KEY` | key file in the volume | Key for stored passwords: 32 bytes, base64 (`openssl rand -base64 32`) |
+| `OPHIRON_STUDIO_URL` | `http://server:8080` | The studio's server, as Data Quality's server reaches it |
+| `OPHIRON_STUDIO_LINK` | empty | Where users open the studio: a link in the user menu |
+| `OPHIRON_DQ_DATA` | `./data` (`/var/lib/ophiron-dq` in Docker) | dq.db, secret.key, drivers/, backups/ |
 
 Administration > Settings holds the rest: the installation name, the limits of runs (queries at a time, query timeout,
 runs at once, time limit), values kept per frequency table, how long runs and the audit log are kept, backups kept.

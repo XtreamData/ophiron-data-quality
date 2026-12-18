@@ -1,4 +1,4 @@
--- Talaxia Data Quality test kit: the sample table `orders`, 30,000 rows, for redundancy analyses (DQ 0.4.0).
+-- Ophiron Data Quality test kit: the sample table `orders`, 30,000 rows, for redundancy analyses (DQ 0.4.0).
 -- Made by tools/dq-test-kit/generate.py (seed 20261125); do not edit, run the script again.
 -- Planted: 150 orders whose customer doesn't exist (no foreign key), 20 orders without a customer,
 -- 400 customers without an order.

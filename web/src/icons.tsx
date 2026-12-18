@@ -1,11 +1,7 @@
 // Small stroke icons, drawn in the text colour unless told otherwise.
 
-export const Logo = () => (
-  <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
-    <rect x="1" y="1" width="20" height="20" rx="5" fill="#1d659f" />
-    <path d="M6 8h10M11 8v8" stroke="#ffffff" strokeWidth="2.2" strokeLinecap="round" fill="none" />
-  </svg>
-);
+/** The Ophiron logo, as the studio's and the Ops Center's favicon. */
+export const Logo = ({ size = 22 }: { size?: number }) => <img src="/favicon.svg" alt="" width={size} height={size} />;
 
 export const HomeIcon = () => (
   <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true">

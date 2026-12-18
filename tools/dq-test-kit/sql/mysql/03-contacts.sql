@@ -1,4 +1,4 @@
--- Talaxia Data Quality test kit: the sample table `contacts`, 3,000 rows, for match analyses (DQ 0.5.0).
+-- Ophiron Data Quality test kit: the sample table `contacts`, 3,000 rows, for match analyses (DQ 0.5.0).
 -- Made by tools/dq-test-kit/generate.py (seed 20261125); do not edit, run the script again.
 -- Planted: 300 near-duplicates (a typo, another e-mail, swapped names, capitals, a missing e-mail, a shortened street),
 -- 60 exact copies, 40 near-misses (a relative at the same address, a namesake in the same postal code).

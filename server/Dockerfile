@@ -17,14 +17,14 @@ RUN mvn -B -q -DskipTests package
 # Runtime stage. The data folder (dq.db, secret.key, drivers/, backups/) is a volume, made here so it belongs to the
 # server's user.
 FROM eclipse-temurin:21-jre
-RUN useradd --system --uid 10001 --home-dir /var/lib/talaxia-dq talaxia \
- && mkdir -p /var/lib/talaxia-dq && chown talaxia /var/lib/talaxia-dq
+RUN useradd --system --uid 10001 --home-dir /var/lib/ophiron-dq ophiron \
+ && mkdir -p /var/lib/ophiron-dq && chown ophiron /var/lib/ophiron-dq
 WORKDIR /app
-COPY --from=build /src/target/talaxia-dq-server-*.jar /app/talaxia-dq-server.jar
+COPY --from=build /src/target/ophiron-dq-server-*.jar /app/ophiron-dq-server.jar
 COPY --from=version /version.json /app/version.json
-USER talaxia
-ENV TALAXIA_VERSION_FILE=/app/version.json \
-    TALAXIA_DQ_DATA=/var/lib/talaxia-dq
-VOLUME /var/lib/talaxia-dq
+USER ophiron
+ENV OPHIRON_VERSION_FILE=/app/version.json \
+    OPHIRON_DQ_DATA=/var/lib/ophiron-dq
+VOLUME /var/lib/ophiron-dq
 EXPOSE 8082
-ENTRYPOINT ["java", "-jar", "/app/talaxia-dq-server.jar"]
+ENTRYPOINT ["java", "-jar", "/app/ophiron-dq-server.jar"]

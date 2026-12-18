@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
-// Talaxia is made for laptops and desktop computers only (an intentional decision): on a phone, a tablet used by touch
+// Ophiron is made for laptops and desktop computers only (an intentional decision): on a phone, a tablet used by touch
 // or a small screen, a message replaces the app before anything loads; on a computer whose window is made too small,
 // the message covers the app until the window is larger again (nothing is lost). Sizes are CSS pixels (what fits on
 // the screen, not how sharp it is: a 1440 × 3200 phone is about 412 × 915). This file is the same in the studio, the
@@ -83,12 +83,12 @@ export function ScreenGate({ product, children }: { product: string; children: R
 }
 
 const LOGO = (
-  <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
-    <rect width="32" height="32" rx="7" fill="#1d659f" />
-    <circle cx="9" cy="16" r="3.2" fill="#fff" />
-    <circle cx="23" cy="9" r="3.2" fill="#fff" />
-    <circle cx="23" cy="23" r="3.2" fill="#fff" />
-    <path d="M12 15l8-5M12 17l8 5" stroke="#fff" strokeWidth="2" strokeLinecap="round" />
+  <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true">
+    <rect width="64" height="64" rx="14" fill="#24364f" />
+    <path d="M18 20L45 32M18 44L45 32" stroke="#fff" strokeWidth="5" strokeLinecap="round" />
+    <circle cx="18" cy="20" r="7" fill="#fff" />
+    <circle cx="18" cy="44" r="7" fill="#fff" />
+    <circle cx="45" cy="32" r="10" fill="#e0a030" />
   </svg>
 );
 
@@ -107,8 +107,8 @@ function SmallScreen({ product, why, p, over }: { product: string; why: Exclude<
   const text = windowOnly
     ? `Make the browser window larger, at least ${MIN_WINDOW.w} pixels wide and ${MIN_WINDOW.h} high, to go on. Nothing you were doing is lost.`
     : why === "touch"
-      ? `Talaxia ${product} is made for laptops and desktop computers, used with a mouse or a trackpad.`
-      : `Talaxia ${product} is made for laptops and desktop computers. It needs a screen of at least ${MIN_SCREEN.w} × ${MIN_SCREEN.h}.`;
+      ? `Ophiron ${product} is made for laptops and desktop computers, used with a mouse or a trackpad.`
+      : `Ophiron ${product} is made for laptops and desktop computers. It needs a screen of at least ${MIN_SCREEN.w} × ${MIN_SCREEN.h}.`;
 
   return (
     <div className={`screen-gate${over ? " over" : ""}`} role="alert" aria-live="polite">
@@ -116,7 +116,7 @@ function SmallScreen({ product, why, p, over }: { product: string; why: Exclude<
       <div className="sg-box">
         <div className="sg-brand">
           {LOGO}
-          <b>Talaxia</b>
+          <b className="sg-wordmark" aria-label="Ophiron">OPHIRON</b>
           <span className="sg-product">{product}</span>
         </div>
         {instance && <span className="sg-inst">{instance}</span>}
@@ -135,7 +135,7 @@ const CSS = `
   background:var(--bg,#eef1f4);color:var(--ink,#16202a);font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:15px;line-height:1.5}
 .screen-gate.over{background:color-mix(in srgb,var(--bg,#eef1f4) 97%,transparent);backdrop-filter:blur(6px)}
 .sg-box{margin:auto;max-width:360px;display:grid;gap:12px;justify-items:center;text-align:center}
-.sg-brand{display:flex;align-items:center;gap:8px;font-size:18px}.sg-product{font-weight:600;color:var(--muted,#5b6875)}
+.sg-brand{display:flex;align-items:center;gap:8px;font-size:18px}.sg-product{font-weight:600;color:var(--muted,#5b6875)}.sg-wordmark{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:600;letter-spacing:1.5px}
 .sg-inst{font-size:11px;letter-spacing:.05em;color:var(--muted,#5b6875);border:1px solid var(--line,#d6dde4);border-radius:10px;padding:0 9px}
 .screen-gate h1{margin:8px 0 0;font-size:21px;line-height:1.25}
 .screen-gate p{margin:0;color:var(--muted,#5b6875)}

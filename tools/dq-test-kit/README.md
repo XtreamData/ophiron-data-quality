@@ -69,11 +69,11 @@ in a group with another person.
 They join the studio's Docker network, so the studio must be installed:
 
 ```
-cd ~/talaxia-data-quality/tools/dq-test-kit
+cd ~/ophiron-data-quality/tools/dq-test-kit
 docker compose up -d
 ```
 
-- PostgreSQL 16: `dq-samples-postgres:5432` on the `talaxia` network (from the server: `127.0.0.1:55432`)
+- PostgreSQL 16: `dq-samples-postgres:5432` on the studio's network (`ophiron`) (from the server: `127.0.0.1:55432`)
 - MySQL 8.4: `dq-samples-mysql:3306` (from the server: `127.0.0.1:53306`)
 - database `samples`, read-only user `dq_reader`, password `dq_reader`
 

@@ -1,7 +1,27 @@
 # Changelog
 
-What changed in each version of Talaxia Data Quality. Versions follow semantic versioning: the middle number grows with
+What changed in each version of Ophiron Data Quality (Talaxia Data Quality before 0.8.0). Versions follow semantic versioning: the middle number grows with
 new features, the last with fixes only. Each version is a Git tag (`v0.1.0`); `scripts/update.sh 0.1.0` installs it.
+
+## Unreleased
+
+- **Talaxia is now Ophiron**, as in the studio (0.65.0) and the Ops Center (0.31.0). New name and logo (word mark OPHIRON,
+  in the bundled Space Grotesk font, SIL Open Font License 1.1); About shows "formerly Talaxia" and © 2026 Panton Data.
+  Settings `OPHIRON_...`, Java packages `com.pantondata.ophiron.dq`, image, jar and folder names `ophiron-dq`. Old names
+  keep working until 202712-GA:
+  - `scripts/update.sh` renames the settings in `.env` (the file before is kept as `.env.before-ophiron`) and keeps the
+    Docker project `talaxia-dq`, so an installation keeps its containers and its data. Update the studio first (0.65.0
+    or later); the first update to this version needs the update command twice.
+  - Settings under their old names (`TALAXIA_...`) still count; the log says which new name to use.
+  - Data Quality joins the studio's network under its name in the studio's `.env` (`talaxia` for a studio installed
+    before 0.65.0, else `ophiron`), finds the studio in `~/ophiron-web-studio` or `~/talaxia-web-studio`, takes the
+    drivers token under its new name (`OPHIRON_DQ_TOKEN`), and switches to the renamed repository
+    (ophiron-data-quality) once GitHub has it.
+  - Everyone signs in again once: the session cookie has a new name. What the browser keeps needs no move.
+- A test now fails when a released database migration changes, even a comment: the server would refuse to start on an
+  installation that ran it.
+- Test kit: its Docker project is `ophiron-dq-test-kit` and it joins the studio's network (`OPHIRON_NETWORK`). To reload
+  the sample databases of an older kit: `docker compose -p talaxia-dq-test-kit down -v`, then `docker compose up -d`.
 
 ## 0.7.0 (2026-12-02)
 
@@ -183,6 +203,6 @@ The first version: the application and its connections. Profiling comes in 0.2.0
   from* for 13 more databases. **Test connection** shows the database and version, and warns when the user can change
   tables. A connection's page lists its schemas, tables and columns. Passwords are stored encrypted.
 - **Drivers from the studio**: fetched once through the studio's `/api/dq/drivers` (studio 0.44.0) with the shared
-  `TALAXIA_DQ_TOKEN`, checked (SHA-256) and kept; vendor drivers are uploaded once, in the Ops Center.
+  `OPHIRON_DQ_TOKEN`, checked (SHA-256) and kept; vendor drivers are uploaded once, in the Ops Center.
 - `scripts/update.sh` installs and updates, and the first time sets up the token in both `.env` files;
   `scripts/backup.sh` copies the newest backup and the password key out.

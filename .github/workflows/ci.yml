@@ -53,14 +53,14 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build both images as docker-compose.yml does
         run: |
-          docker network create talaxia
-          docker compose build
-          docker image ls | grep talaxia-dq
+          docker network create ophiron
+          OPHIRON_DQ_TOKEN=ci docker compose build
+          docker image ls | grep ophiron-dq
       - name: Start them and check they answer
         run: |
           docker network create dq-ci
-          docker run -d --name dq-server --network dq-ci -e TALAXIA_DQ_ADMIN_PASSWORD=ci-admin-password talaxia-dq-dq-server
-          docker run -d --name dq-web --network dq-ci -p 18090:80 talaxia-dq-dq-web
+          docker run -d --name dq-server --network dq-ci -e OPHIRON_DQ_ADMIN_PASSWORD=ci-admin-password ophiron-dq-dq-server
+          docker run -d --name dq-web --network dq-ci -p 18090:80 ophiron-dq-dq-web
           for i in $(seq 1 60); do
             if curl -fsS http://localhost:18090/api/actuator/health | grep -q UP; then break; fi
             sleep 2

@@ -7,7 +7,7 @@ export default defineConfig({
   server: {
     port: 5175,
     proxy: {
-      "/api": { target: process.env.TALAXIA_DQ_API ?? "http://localhost:8082", changeOrigin: false },
+      "/api": { target: process.env.OPHIRON_DQ_API ?? "http://localhost:8082", changeOrigin: false },
     },
   },
   test: {

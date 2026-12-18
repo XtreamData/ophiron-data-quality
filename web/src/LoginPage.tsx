@@ -34,7 +34,7 @@ export function LoginPage({ onSignedIn }: { onSignedIn: (me: Me) => void }) {
       <form className="login-card" onSubmit={submit} data-own-sign-in>
         <div className="brand">
           <Logo />
-          <b>Talaxia</b>
+          <b className="wordmark" aria-label="Ophiron">OPHIRON</b>
           <span className="prod">Data Quality</span>
           {instance && <span className="inst">{instance}</span>}
         </div>

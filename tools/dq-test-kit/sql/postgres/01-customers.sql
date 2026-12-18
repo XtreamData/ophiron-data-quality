@@ -1,4 +1,4 @@
--- Talaxia Data Quality test kit: the sample table `customers`, 10,000 rows with planted faults.
+-- Ophiron Data Quality test kit: the sample table `customers`, 10,000 rows with planted faults.
 -- Made by tools/dq-test-kit/generate.py (seed 20261125); do not edit, run the script again.
 -- Planted: nulls, blanks, duplicate and badly formed e-mails, phone numbers in many formats and some not phone numbers,
 -- birth dates at the default 1900-01-01 and in the future, ISO country codes that are not ('UK', 'XX', 'se'), a

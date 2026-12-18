@@ -13,11 +13,11 @@ every figure matches. Only the Python standard library is needed.
 Options (defaults in brackets):
     --url        Data Quality's address [http://localhost:8090]
     --user       an administrator [admin]
-    --password   its password [$TALAXIA_DQ_ADMIN_PASSWORD]
+    --password   its password [$OPHIRON_DQ_ADMIN_PASSWORD]
     --databases  postgres,mysql [both]
     --pg-host, --pg-port, --mysql-host, --mysql-port
                  where the Data Quality server reaches the sample databases
-                 [dq-samples-postgres:5432, dq-samples-mysql:3306: the kit's containers, on the "talaxia" network]
+                 [dq-samples-postgres:5432, dq-samples-mysql:3306: the kit's containers, on the studio's network]
 """
 
 import argparse
@@ -459,7 +459,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     p.add_argument("--url", default="http://localhost:8090")
     p.add_argument("--user", default="admin")
-    p.add_argument("--password", default=os.environ.get("TALAXIA_DQ_ADMIN_PASSWORD"))
+    p.add_argument("--password", default=os.environ.get("OPHIRON_DQ_ADMIN_PASSWORD"))
     p.add_argument("--databases", default="postgres,mysql")
     p.add_argument("--pg-host", default="dq-samples-postgres")
     p.add_argument("--pg-port", type=int, default=5432)
@@ -467,7 +467,7 @@ def main():
     p.add_argument("--mysql-port", type=int, default=3306)
     args = p.parse_args()
     if not args.password:
-        raise SystemExit("Give the administrator's password: --password, or TALAXIA_DQ_ADMIN_PASSWORD.")
+        raise SystemExit("Give the administrator's password: --password, or OPHIRON_DQ_ADMIN_PASSWORD.")
     expected = json.loads((HERE / "expected/customers.json").read_text(encoding="utf-8"))
 
     api = Api(args.url)

@@ -1,4 +1,4 @@
-/* Talaxia Data Quality: the studio's tokens and shapes, so the three apps look like one product. */
+/* Ophiron Data Quality: the studio's tokens and shapes, so the three apps look like one product. */
 :root {
   --bg: #eef1f4;
   --panel: #ffffff;
@@ -87,6 +87,12 @@ label.check { display: inline-flex; gap: 7px; align-items: center; }
 .app { height: 100%; display: flex; flex-direction: column; }
 .topbar { display: flex; align-items: center; gap: 16px; padding: 8px 16px; background: var(--panel); border-bottom: 1px solid var(--line); }
 .brand { display: flex; align-items: center; gap: 8px; font-size: 15px; white-space: nowrap; color: inherit; text-decoration: none; }
+/* the word mark: OPHIRON in capitals (running text says Ophiron), as the studio's and the Ops Center's */
+.wordmark { font-family: "Space Grotesk", var(--font-ui, system-ui); font-weight: 600; letter-spacing: 1.5px; }
+.about-head { display: flex; align-items: center; gap: 14px; }
+.about-name { font-family: "Space Grotesk", var(--font-ui, system-ui); font-weight: 600; }
+.about-formerly { font-size: 13px; color: var(--muted); }
+.about-legal { font-size: 13px; color: var(--muted); line-height: 1.5; margin: 12px 0 0; }
 .brand .prod { font-weight: 700; padding-left: 10px; border-left: 1px solid var(--line); }
 .brand .inst { color: var(--muted); font-size: 14px; padding-left: 10px; border-left: 1px solid var(--line); overflow: hidden; text-overflow: ellipsis; max-width: 30vw; }
 .user-menu { margin-left: auto; position: relative; }
