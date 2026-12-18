@@ -3,6 +3,16 @@
 What changed in each version of Ophiron Data Quality (Talaxia Data Quality before 0.8.0). Versions follow semantic versioning: the middle number grows with
 new features, the last with fixes only. Each version is a Git tag (`v0.1.0`); `scripts/update.sh 0.1.0` installs it.
 
+## Unreleased
+
+- **The containers have their new names**: an installation from before the rename moves from the Docker project
+  `talaxia-dq` to `ophiron-dq` at its next update (`scripts/update.sh`, which runs `scripts/move-project.sh`): the
+  containers become `ophiron-dq-dq-server-1` and `ophiron-dq-dq-web-1`. Docker can't rename a volume, so the update stops
+  the old containers, copies the data volume `talaxia-dq_dq-data` into `ophiron-dq_dq-data`, checks the copy (every file
+  with its size and owner, the database byte for byte), and starts the new ones. If anything fails, the old containers
+  start again and nothing is changed. The old volume is kept: remove it once Data Quality runs well
+  (`docker volume rm talaxia-dq_dq-data`). New installations were `ophiron-dq` already.
+
 ## 0.8.1 (2026-12-18)
 
 - `scripts/update.sh` refused to update when the studio's `.env` still held a setting under its old name (`TALAXIA_...`),
