@@ -3,6 +3,12 @@
 What changed in each version of Ophiron Data Quality (Talaxia Data Quality before 0.8.0). Versions follow semantic versioning: the middle number grows with
 new features, the last with fixes only. Each version is a Git tag (`v0.1.0`); `scripts/update.sh 0.1.0` installs it.
 
+## Unreleased
+
+- `scripts/update.sh` refused to update when the studio's `.env` still held a setting under its old name (`TALAXIA_...`),
+  saying to update the studio even at 0.66.0. It now checks the studio's version (0.65.0 or later) instead, and reads
+  the studio's network and drivers token by their new names or else their old ones.
+
 ## 0.8.0 (2026-12-18)
 
 - **Talaxia is now Ophiron**, as in the studio (0.65.0) and the Ops Center (0.31.0). New name and logo (word mark OPHIRON,

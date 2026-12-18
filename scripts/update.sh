@@ -77,11 +77,16 @@ if [ "${1:-}" != "--checked-out" ]; then
   exec bash scripts/update.sh --checked-out
 fi
 
-if grep -qs '^TALAXIA_' "$studio/.env"; then
-  echo "The studio at $studio still has its settings under the old name (Talaxia): update the studio first:" >&2
+# the studio must be 0.65.0 or later (Ophiron); settings left in its .env under their old names (TALAXIA_...) are fine:
+# the studio reads them too, and so does this script
+studio_version=$(tr -d '[:space:]' < "$studio/VERSION" 2>/dev/null || true)
+if [ -z "$studio_version" ] || [ "$(printf '%s\n%s\n' 0.65.0 "$studio_version" | sort -V | head -1)" != 0.65.0 ]; then
+  echo "The studio at $studio is version ${studio_version:-unknown}; Data Quality needs 0.65.0 or later. Update the studio first:" >&2
   echo "  cd $studio && scripts/update.sh" >&2
   exit 1
 fi
+# a studio setting by its new name, else by its old one
+studioenv() { local v; v=$(getenv "$studio/.env" "OPHIRON_$1"); [ -n "$v" ] || v=$(getenv "$studio/.env" "TALAXIA_$1"); printf '%s' "$v"; }
 
 touch .env
 chmod 600 .env
@@ -106,14 +111,14 @@ if grep -qs '^TALAXIA_' .env || docker ps -a -q --filter label=com.docker.compos
 fi
 
 # the time zone and the network are the studio's (a studio installed before 0.65.0 keeps its network "talaxia")
-for key in TZ OPHIRON_NETWORK; do
-  value=$(getenv "$studio/.env" "$key")
-  [ -n "$value" ] && setenv .env "$key" "$value"
-done
+value=$(getenv "$studio/.env" TZ)
+[ -n "$value" ] && setenv .env TZ "$value"
+value=$(studioenv NETWORK)
+[ -n "$value" ] && setenv .env OPHIRON_NETWORK "$value"
 
 # the drivers token: the studio's if it has one, else a new one for both
 mine=$(getenv .env OPHIRON_DQ_TOKEN)
-theirs=$(getenv "$studio/.env" OPHIRON_DQ_TOKEN)
+theirs=$(studioenv DQ_TOKEN)
 if [ -n "$theirs" ]; then
   [ "$mine" = "$theirs" ] || setenv .env OPHIRON_DQ_TOKEN "$theirs"
 else
