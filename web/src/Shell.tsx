@@ -5,6 +5,7 @@ import { kindIcon, kindLabel, NewAnalysisFlow } from "./analyses/Relations";
 import { PatternsPage } from "./analyses/PatternsPage";
 import { RulesPage } from "./analyses/RulesPage";
 import { AboutDialog } from "./AboutDialog";
+import { Caret, FolderToggle, Resizer, useClosedFolders, useExplorerWidth } from "./explorer";
 import { AdminPages } from "./admin/AdminPages";
 import { ConnectionPage } from "./ConnectionPage";
 import { ConnectionsPage } from "./ConnectionsPage";
@@ -89,6 +90,8 @@ export function Shell({ me, onMeChanged, onSignedOut }: { me: Me; onMeChanged: (
     return () => window.removeEventListener("hashchange", load);
   }, [project]);
 
+  const openFolders = useClosedFolders(project?.id);
+  const [explorerWidth, setExplorerWidth] = useExplorerWidth();
   const [ruleCounts, setRuleCounts] = useState<{ installation: number; project: number } | null>(null);
   useEffect(() => {
     if (!project) return;
@@ -202,7 +205,8 @@ export function Shell({ me, onMeChanged, onSignedOut }: { me: Me; onMeChanged: (
             </a>
           </nav>
         ) : (
-          <aside className="explorer" aria-label="Explorer">
+          <>
+          <aside className="explorer" aria-label="Explorer" style={{ width: explorerWidth }}>
             <div className="picker">
               <label htmlFor="proj">Project</label>
               <select
@@ -250,54 +254,64 @@ export function Shell({ me, onMeChanged, onSignedOut }: { me: Me; onMeChanged: (
                       </li>
                     )}
                     <li>
-                      <a href={href({ page: "home", project: project.id })} className="">
-                        <FolderIcon />
-                        Analyses
-                        {analyses && <span className="count">{analyses.length}</span>}
-                      </a>
+                      <FolderToggle open={openFolders.isOpen("analyses")} onToggle={() => openFolders.toggle("analyses")} depth={0} icon={<FolderIcon />} label="Analyses"
+                        count={analyses?.length} />
                     </li>
-                    {analyses && <Tree rows={analyses} project={project.id} current={route.page === "analysis" ? route.analysis : null} />}
+                    {analyses && openFolders.isOpen("analyses") && (
+                      <Tree rows={analyses} project={project.id} current={route.page === "analysis" ? route.analysis : null} folders={openFolders} />
+                    )}
                     <li>
-                      <span className="tree-folder">
-                        <FolderIcon />
-                        Libraries
-                      </span>
+                      <FolderToggle open={openFolders.isOpen("libraries")} onToggle={() => openFolders.toggle("libraries")} depth={0} icon={<FolderIcon />} label="Libraries" />
                     </li>
-                    <li>
-                      <a href={href({ page: "patterns", project: project.id })} style={{ paddingLeft: 24 }}
+                    {openFolders.isOpen("libraries") && (
+                    <>
+                    <li className="tree-row">
+                      <button type="button" className="caret-btn" style={{ marginLeft: 16 }} aria-expanded={openFolders.isOpen("patterns")}
+                        aria-label={openFolders.isOpen("patterns") ? "Close Patterns" : "Open Patterns"} onClick={() => openFolders.toggle("patterns")}>
+                        <Caret open={openFolders.isOpen("patterns")} />
+                      </button>
+                      <a href={href({ page: "patterns", project: project.id })} style={{ paddingLeft: 7 }}
                         className={route.page === "patterns" && !route.pattern ? "sel" : ""}>
                         <FolderIcon />
                         Patterns
                         {patternCounts && <span className="count">{patternCounts.system + patternCounts.project}</span>}
                       </a>
                     </li>
+                    {openFolders.isOpen("patterns") && (
+                    <>
                     <li>
-                      <a href={href({ page: "patterns", project: project.id, pattern: "sys:internet/Email Address" })} style={{ paddingLeft: 40 }}
+                      <a href={href({ page: "patterns", project: project.id, pattern: "sys:internet/Email Address" })} style={{ paddingLeft: 56 }}
                         className={route.page === "patterns" && route.pattern?.startsWith("sys:") ? "sel" : ""}>
                         🔒 System patterns
                         {patternCounts && <span className="count">{patternCounts.system}</span>}
                       </a>
                     </li>
                     <li>
-                      <a href={href({ page: "patterns", project: project.id })} style={{ paddingLeft: 40 }}
+                      <a href={href({ page: "patterns", project: project.id })} style={{ paddingLeft: 56 }}
                         className={route.page === "patterns" && route.pattern?.startsWith("p:") ? "sel" : ""}>
                         <span className="mono" style={{ color: "var(--ops)" }}>{"</>"}</span>
                         <span className="ellipsis">{project.name} patterns</span>
                         {patternCounts && <span className="count">{patternCounts.project}</span>}
                       </a>
                     </li>
+                    </>
+                    )}
                     <li>
-                      <a href={href({ page: "rules", project: project.id })} style={{ paddingLeft: 24 }} className={route.page === "rules" ? "sel" : ""}>
+                      <a href={href({ page: "rules", project: project.id })} style={{ paddingLeft: 39 }} className={route.page === "rules" ? "sel" : ""}>
                         <FolderIcon />
                         Business rules
                         {ruleCounts && <span className="count">{ruleCounts.installation + ruleCounts.project}</span>}
                       </a>
                     </li>
+                    </>
+                    )}
                   </ul>
                 </nav>
               </>
             )}
           </aside>
+          <Resizer width={explorerWidth} onWidth={setExplorerWidth} />
+          </>
         )}
         <main className="main">{page}</main>
       </div>
@@ -331,8 +345,13 @@ function folderList(rows: AnalysisRow[]): string[] {
 }
 
 /** The analyses under the Analyses folder: subfolders first, then the analyses, by name. */
-function Tree({ rows, project, current }: { rows: AnalysisRow[]; project: number; current: number | null }) {
-  const items: { key: string; depth: number; folder?: string; row?: AnalysisRow }[] = [];
+function Tree({ rows, project, current, folders }: {
+  rows: AnalysisRow[];
+  project: number;
+  current: number | null;
+  folders: { isOpen: (f: string) => boolean; toggle: (f: string) => void };
+}) {
+  const items: { key: string; depth: number; folder?: string; path?: string; row?: AnalysisRow }[] = [];
   const walk = (path: string, depth: number) => {
     const prefix = path ? path + "/" : "";
     const sub = new Set<string>();
@@ -340,8 +359,8 @@ function Tree({ rows, project, current }: { rows: AnalysisRow[]; project: number
       if (r.folder !== path && r.folder.startsWith(prefix)) sub.add(r.folder.slice(prefix.length).split("/")[0]);
     }
     for (const f of [...sub].sort((a, b) => a.localeCompare(b))) {
-      items.push({ key: `f:${prefix}${f}`, depth, folder: f });
-      walk(prefix + f, depth + 1);
+      items.push({ key: `f:${prefix}${f}`, depth, folder: f, path: prefix + f });
+      if (folders.isOpen(`a:${prefix}${f}`)) walk(prefix + f, depth + 1);
     }
     for (const r of rows.filter((x) => x.folder === path).sort((a, b) => a.name.localeCompare(b.name))) items.push({ key: `a:${r.id}`, depth, row: r });
   };
@@ -354,7 +373,7 @@ function Tree({ rows, project, current }: { rows: AnalysisRow[]; project: number
             <a
               href={href({ page: "analysis", project, analysis: i.row.id, tab: "results" })}
               className={current === i.row.id ? "sel" : ""}
-              style={{ paddingLeft: 8 + i.depth * 16 }}
+              style={{ paddingLeft: 18 + i.depth * 16 }}
               title={`${kindLabel(i.row.kind)} · ${i.row.connectionName} · ${i.row.table}`}
             >
               {!i.row.kind || i.row.kind === "column" ? <ChartIcon /> : <span className="kind-glyph" aria-hidden="true">{kindIcon(i.row.kind)}</span>}
@@ -363,10 +382,8 @@ function Tree({ rows, project, current }: { rows: AnalysisRow[]; project: number
           </li>
         ) : (
           <li key={i.key}>
-            <span className="tree-folder" style={{ paddingLeft: 8 + i.depth * 16 }}>
-              <FolderIcon />
-              {i.folder}
-            </span>
+            <FolderToggle open={folders.isOpen(`a:${i.path}`)} onToggle={() => folders.toggle(`a:${i.path}`)} depth={i.depth} icon={<FolderIcon />}
+              label={i.folder} />
           </li>
         ),
       )}

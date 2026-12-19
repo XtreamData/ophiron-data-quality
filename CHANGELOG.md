@@ -3,6 +3,16 @@
 What changed in each version of Ophiron Data Quality (Talaxia Data Quality before 0.8.0). Versions follow semantic versioning: the middle number grows with
 new features, the last with fixes only. Each version is a Git tag (`v0.1.0`); `scripts/update.sh 0.1.0` installs it.
 
+## Unreleased
+
+- **Explorer folders open and close**: Analyses, its folders, Libraries and Patterns have a ▸/▾ arrow. Everything is
+  open at first; the browser remembers what you closed, per project. *Analyses* is now only a folder: the project's
+  overview (tiles and the table of every analysis) is *Home*, which both links opened before.
+- **The Explorer's width can be changed**: drag its right edge (or focus it and use the arrow keys), from 200 px to
+  half the window, so long analysis names fit. A double click goes back to the default (272 px); the browser remembers
+  the width. It never hides.
+- **Pages fill the window**: the content stopped at 1,760 px wide, which left an empty strip on wide screens.
+
 ## 0.8.2 (2026-12-18)
 
 - **The containers have their new names**: an installation from before the rename moves from the Docker project
