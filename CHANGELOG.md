@@ -3,7 +3,7 @@
 What changed in each version of Ophiron Data Quality (Talaxia Data Quality before 0.8.0). Versions follow semantic versioning: the middle number grows with
 new features, the last with fixes only. Each version is a Git tag (`v0.1.0`); `scripts/update.sh 0.1.0` installs it.
 
-## Unreleased
+## 0.8.3 (2026-12-19)
 
 - **Explorer folders open and close**: Analyses, its folders, Libraries and Patterns have a ▸/▾ arrow. Everything is
   open at first; the browser remembers what you closed, per project. *Analyses* is now only a folder: the project's
